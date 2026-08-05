@@ -1,0 +1,28 @@
+<section class="favorites-page">
+  <header class="favorites-page__header">
+    <h1 class="favorites-page__title">Favorites</h1>
+    <p class="favorites-page__description">
+      @if (favorites.isEmpty()) {
+        Photos you save will appear here.
+      } @else {
+        {{ favorites.count() }} saved · tap a photo to open it.
+      }
+    </p>
+  </header>
+
+  @if (favorites.isEmpty()) {
+    <div class="favorites-page__empty-state">
+      <mat-icon class="favorites-page__empty-icon" aria-hidden="true">favorite_border</mat-icon>
+      <p class="favorites-page__empty-message">You haven’t saved any photos yet.</p>
+      <a matButton="filled" routerLink="/">Browse photos</a>
+    </div>
+  } @else {
+    <app-photo-grid
+      [photos]="favorites.photos()"
+      [favoriteIds]="favorites.favoriteIds()"
+      actionLabel="Open"
+      gridLabel="Favorite photos"
+      (photoActivated)="open($event)"
+    />
+  }
+</section>

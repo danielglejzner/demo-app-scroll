@@ -1,0 +1,32 @@
+<section class="photos-page">
+  <header class="photos-page__header">
+    <h1 class="photos-page__title">Photos</h1>
+    <p class="photos-page__description">Tap a photo to save it to your favorites.</p>
+  </header>
+
+  <app-photo-grid
+    [photos]="stream.photos()"
+    [favoriteIds]="favorites.favoriteIds()"
+    [savedPhotosInactive]="true"
+    actionLabel="Add to favorites"
+    gridLabel="Random photostream"
+    (photoActivated)="save($event)"
+  />
+
+  <div class="photos-page__status" aria-live="polite">
+    @if (stream.hasError()) {
+      <p class="photos-page__status-message">We couldn’t load more photos.</p>
+      <button matButton="filled" type="button" (click)="stream.loadMore()">Try again</button>
+    } @else if (stream.isLoading()) {
+      <mat-spinner diameter="40" />
+      <p class="photos-page__status-message">Loading photos…</p>
+    } @else {
+      <div
+        class="photos-page__sentinel"
+        appInfiniteScroll
+        (scrolledToEnd)="stream.loadMore()"
+        aria-hidden="true"
+      ></div>
+    }
+  </div>
+</section>

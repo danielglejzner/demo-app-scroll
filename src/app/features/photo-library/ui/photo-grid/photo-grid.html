@@ -1,0 +1,16 @@
+<ul class="photo-grid" role="list" [attr.aria-label]="gridLabel()">
+  @for (photo of photos(); track photo.id) {
+    <li class="photo-grid__item">
+      <app-photo-card
+        [photo]="photo"
+        [position]="$index + 1"
+        [isFavorite]="favoriteIds().has(photo.id)"
+        [saved]="savedPhotosInactive() && favoriteIds().has(photo.id)"
+        [actionLabel]="actionLabel()"
+        [eager]="$index < eagerCount()"
+        [highPriority]="$index === 0"
+        (activated)="photoActivated.emit($event)"
+      />
+    </li>
+  }
+</ul>

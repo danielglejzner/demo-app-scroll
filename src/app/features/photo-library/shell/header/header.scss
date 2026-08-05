@@ -1,0 +1,57 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.app-toolbar {
+  background: var(--mat-sys-surface-container);
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 auto;
+  }
+
+  &__link {
+    border-radius: 999px;
+    font-weight: 500;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+
+    &:not(:disabled) {
+      color: var(--mat-sys-on-surface);
+    }
+  }
+
+  &__link--active:not(:disabled) {
+    background: var(--mat-sys-primary);
+    color: var(--mat-sys-on-primary);
+    font-weight: 600;
+  }
+
+  &__badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    margin-inline-start: 0.375rem;
+    padding-inline: 0.375rem;
+    border-radius: 999px;
+    background: var(--mat-sys-secondary-container);
+    color: var(--mat-sys-on-secondary-container);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .app-toolbar__nav {
+    gap: 0.5rem;
+  }
+}

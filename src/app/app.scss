@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+.app-shell {
+  &__main {
+    min-height: calc(100dvh - 4rem);
+  }
+}

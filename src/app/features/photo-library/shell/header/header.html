@@ -1,0 +1,31 @@
+<mat-toolbar class="app-toolbar">
+  <nav class="app-toolbar__nav" aria-label="Primary">
+    <a
+      matButton
+      class="app-toolbar__link"
+      routerLink="/"
+      [routerLinkActiveOptions]="exactMatch"
+      routerLinkActive="app-toolbar__link--active"
+      ariaCurrentWhenActive="page"
+    >
+      <mat-icon class="app-toolbar__icon" aria-hidden="true">photo_library</mat-icon>
+      <span class="app-toolbar__label">Photos</span>
+    </a>
+
+    <a
+      matButton
+      class="app-toolbar__link"
+      routerLink="/favorites"
+      routerLinkActive="app-toolbar__link--active"
+      ariaCurrentWhenActive="page"
+    >
+      <mat-icon class="app-toolbar__icon" aria-hidden="true">favorite</mat-icon>
+      <span class="app-toolbar__label">Favorites</span>
+
+      @if (favorites.count(); as count) {
+        <span class="app-toolbar__badge" aria-hidden="true">{{ count }}</span>
+      }
+      <span class="sr-only">{{ savedLabel() }}</span>
+    </a>
+  </nav>
+</mat-toolbar>

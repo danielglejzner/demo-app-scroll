@@ -1,0 +1,26 @@
+<button
+  type="button"
+  class="photo-card"
+  [attr.aria-label]="accessibleName()"
+  [attr.aria-disabled]="saved() || null"
+  (click)="activate()"
+>
+  <img
+    class="photo-card__image"
+    [src]="photo().thumbnailUrl"
+    [attr.srcset]="thumbnailSrcSet()"
+    sizes="(min-width: 80rem) 20rem, (min-width: 40rem) calc((100vw - 5rem) / 3), calc((100vw - 2.75rem) / 2)"
+    [alt]="altText()"
+    width="400"
+    height="400"
+    decoding="async"
+    [attr.loading]="eager() ? 'eager' : 'lazy'"
+    [attr.fetchpriority]="highPriority() ? 'high' : 'auto'"
+  />
+
+  @if (isFavorite()) {
+    <span class="photo-card__favorite-marker" aria-hidden="true">
+      <mat-icon class="photo-card__favorite-icon">favorite</mat-icon>
+    </span>
+  }
+</button>

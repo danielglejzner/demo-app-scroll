@@ -1,0 +1,56 @@
+<section class="detail-page">
+  <h1 class="sr-only">Photo details</h1>
+  <p class="sr-only" aria-live="polite" aria-atomic="true">
+    @if (details.isLoading()) {
+      Loading photo…
+    } @else if (details.error()) {
+      We couldn’t load that photo.
+    }
+  </p>
+
+  @if (details.hasValue()) {
+    @let current = details.value();
+    <figure class="detail-page__figure">
+      <div class="detail-page__stage">
+        <img
+          class="detail-page__image"
+          [src]="current.fullUrl"
+          [alt]="'Photo by ' + current.author"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+
+      <figcaption class="detail-page__caption">
+        @if (current.sourceUrl) {
+          <a [href]="current.sourceUrl" target="_blank" rel="noopener noreferrer">
+            {{ current.author }}
+          </a>
+        } @else {
+          <span>{{ current.author }}</span>
+        }
+        <span class="detail-page__dimensions">{{ current.width }} × {{ current.height }}</span>
+      </figcaption>
+    </figure>
+
+    <div class="detail-page__actions">
+      <button matButton="filled" type="button" (click)="toggleFavorite()">
+        <mat-icon aria-hidden="true">{{ isFavorite() ? 'heart_broken' : 'favorite' }}</mat-icon>
+        <span>{{ isFavorite() ? 'Remove from favorites' : 'Add to favorites' }}</span>
+      </button>
+
+      <a matButton routerLink="/favorites">Back to favorites</a>
+    </div>
+  } @else if (details.isLoading()) {
+    <div class="detail-page__state">
+      <mat-spinner diameter="48" />
+      <p class="detail-page__state-message">Loading photo…</p>
+    </div>
+  } @else {
+    <div class="detail-page__state">
+      <mat-icon aria-hidden="true">image_not_supported</mat-icon>
+      <p class="detail-page__state-message">We couldn’t find that photo.</p>
+      <a matButton="filled" routerLink="/favorites">Back to favorites</a>
+    </div>
+  }
+</section>

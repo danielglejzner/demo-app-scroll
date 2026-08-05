@@ -1,0 +1,39 @@
+.photos-page {
+  width: min(100% - 2rem, 80rem);
+  margin: 0 auto;
+  padding-block: 1.5rem;
+
+  &__header {
+    margin-bottom: 1.25rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  &__description {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    opacity: 0.7;
+  }
+
+  &__status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  &__status-message {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .photos-page {
+    width: min(100% - 3rem, 80rem);
+  }
+}
